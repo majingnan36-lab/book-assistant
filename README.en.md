@@ -10,9 +10,9 @@ Book Assistant is a locally hosted reading app built with FastAPI and Vue. Uploa
 
 How does *Rich Dad Poor Dad* distinguish assets from liabilities? Follow a PDF from upload to a cited answer, check the original page, then bring *How to Win Friends and Influence People* into a discussion about reviewing household spending together.
 
-[![Watch the Book Assistant walkthrough](docs/media/walkthrough.jpg)](docs/media/book-walkthrough.mp4)
+https://github.com/user-attachments/assets/400fbf9a-1e34-4ba0-bc9f-c3324968ad22
 
-**[▶ Watch the full walkthrough](docs/media/book-walkthrough.mp4)** · 06:14 · Mandarin narration and Chinese captions
+**[MP4 fallback](docs/media/book-walkthrough.mp4)** · 06:14 · Mandarin narration and Chinese captions
 
 | Time | What you’ll see |
 | --- | --- |

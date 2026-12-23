@@ -10,9 +10,9 @@
 
 书里怎样区分资产和负债？跟着这段演示，把《富爸爸，穷爸爸》从 PDF 加工成可提问的书，点开回答里的页码核对原文，再邀请《人性的弱点》一起讨论怎样和家人复盘开支。
 
-[![点击观看书页问答完整演示](docs/media/walkthrough.jpg)](docs/media/book-walkthrough.mp4)
+https://github.com/user-attachments/assets/400fbf9a-1e34-4ba0-bc9f-c3324968ad22
 
-**[▶ 观看完整演示](docs/media/book-walkthrough.mp4)** · 06:14 · 中文解说与字幕
+**[备用 MP4 文件](docs/media/book-walkthrough.mp4)** · 06:14 · 中文解说与字幕
 
 | 时间 | 演示内容 |
 | --- | --- |
