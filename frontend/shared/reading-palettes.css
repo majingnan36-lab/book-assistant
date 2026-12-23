@@ -1,0 +1,250 @@
+/* Each palette supplies the same materials for paper, ink, cloth and bookmarks. */
+:is(html[data-reading-theme="lamplight"], [data-theme-preview="lamplight"]) {
+  --read-paper: #1d1f33; --read-sheet: #292b43; --read-ink: #f7eddd;
+  --read-accent: #efd09f; --read-action-ink: #392a34;
+  --read-cover: #191b2f; --read-glow: #655078; --read-trim: #edbb89;
+  --read-secondary: #a5d4c8; --read-danger: #ffc0ae;
+  --read-wood: #dbb286; --read-wood-edge: #956c56;
+}
+:is(html[data-reading-theme="forest"], [data-theme-preview="forest"]) {
+  --read-paper: #e9f2e6; --read-sheet: #fcfdf5; --read-ink: #223b32;
+  --read-accent: #2b654b; --read-action-ink: #fffef7;
+  --read-cover: #244c3c; --read-glow: #517a63; --read-trim: #e8ba83;
+  --read-secondary: #8b4b30; --read-danger: #923e36;
+  --read-wood: #f2d6a6; --read-wood-edge: #b2825b;
+}
+:is(html[data-reading-theme="vellum"], [data-theme-preview="vellum"]) {
+  --read-paper: #f4ead7; --read-sheet: #fff8e9; --read-ink: #473429;
+  --read-accent: #82452f; --read-action-ink: #fff8ec;
+  --read-cover: #513528; --read-glow: #93694a; --read-trim: #efbc80;
+  --read-secondary: #43664a; --read-danger: #903c32;
+  --read-wood: #edc999; --read-wood-edge: #ab7755;
+}
+:is(html[data-reading-theme="ink"], [data-theme-preview="ink"]) {
+  --read-paper: #e7eef3; --read-sheet: #f8fcfd; --read-ink: #283d4b;
+  --read-accent: #315f7a; --read-action-ink: #f9fdff;
+  --read-cover: #243d52; --read-glow: #4c7485; --read-trim: #95ccc9;
+  --read-secondary: #8a4e35; --read-danger: #923f46;
+  --read-wood: #ebd2b5; --read-wood-edge: #aa8470;
+}
+[data-theme-preview="classic"] {
+  --read-paper: #e9eaf1; --read-sheet: #fffdf6; --read-ink: #262843;
+  --read-accent: #544585; --read-cover: #171a35; --read-trim: #f3ca92;
+}
+
+html[data-reading-theme] {
+  --read-muted: color-mix(in srgb, var(--read-ink) 74%, var(--read-sheet));
+  --read-line: color-mix(in srgb, var(--read-ink) 21%, var(--read-sheet));
+  --read-binding: color-mix(in srgb, var(--read-ink) 40%, var(--read-sheet));
+  --read-field: color-mix(in srgb, var(--read-paper) 68%, var(--read-sheet));
+  --read-tint: color-mix(in srgb, var(--read-accent) 12%, var(--read-sheet));
+  --read-warm: color-mix(in srgb, var(--read-secondary) 15%, var(--read-sheet));
+  --read-error: color-mix(in srgb, var(--read-danger) 14%, var(--read-sheet));
+  --read-cover-text: #fff2de;
+  --read-cover-muted: color-mix(in srgb, var(--read-cover-text) 85%, var(--read-cover));
+  --read-cover-line: color-mix(in srgb, var(--read-trim) 44%, var(--read-cover));
+  --read-code: color-mix(in srgb, var(--read-cover) 58%, #141421);
+  --read-code-bar: color-mix(in srgb, var(--read-cover) 80%, #383449);
+  background: var(--read-paper);
+}
+html[data-reading-theme="lamplight"] { color-scheme: dark; }
+html[data-reading-theme] :is(body, .upload-dialog, .guide-dialog, .reading-theme-dialog) {
+  --paper: var(--read-paper); --white: var(--read-sheet); --ink: var(--read-ink); --muted: var(--read-muted);
+  --line: var(--read-line); --accent: var(--read-accent); --tint: var(--read-tint);
+  color: var(--ink);
+}
+html[data-reading-theme] :is(.shelf-page, .roundtable-page, .workshop-page) { background: var(--read-paper); }
+html[data-reading-theme] :is(.quiet-button, .monitor-metric, .observation-card) { color: inherit; }
+html[data-reading-theme] .send { color: var(--read-action-ink); background: var(--read-accent); }
+html[data-reading-theme] .send:hover:not(:disabled) { background: color-mix(in srgb, var(--read-accent) 88%, var(--read-ink)); }
+html[data-reading-theme] :is(.error, .discussion-stage[data-error="true"], .shelf-state.failed) { color: var(--read-danger); }
+html[data-reading-theme] :is(.topbar, .trace-head, .monitor-workbench > .monitor-section-heading) {
+  background: var(--read-cover); color: var(--read-cover-text); border-color: var(--read-cover-line);
+}
+html[data-reading-theme] .topbar :is(a, .quiet-button, .reading-theme-trigger) { color: var(--read-cover-text); }
+html[data-reading-theme] :is(.topbar .quiet-button, .topbar .reading-theme-trigger, .trace-head .quiet-button) { border-color: var(--read-cover-line); }
+html[data-reading-theme] .topbar .brand-mark { border-color: var(--read-trim); background: var(--read-trim); }
+html[data-reading-theme] .topbar .brand-mark i { border-color: var(--read-cover); }
+html[data-reading-theme] .topbar :is(.send, .send:hover:not(:disabled)) { background: var(--read-trim); color: var(--read-cover); }
+html[data-reading-theme] :is(.topbar :focus-visible, .shelf-intro :focus-visible, .trace-head :focus-visible) { outline-color: var(--read-trim); }
+html[data-reading-theme] .topbar .bookmark-link {
+  border-color: var(--read-cover-line); background: color-mix(in srgb, var(--read-glow) 27%, var(--read-cover)); color: var(--read-cover-text);
+}
+html[data-reading-theme] .topbar .bookmark-link::before { background: var(--read-trim); }
+html[data-reading-theme] .topbar .bookmark-link:is(:hover, :focus-visible, .bookmark-opening) {
+  border-color: var(--read-trim); background: color-mix(in srgb, var(--read-glow) 48%, var(--read-cover));
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--read-trim) 22%, transparent);
+}
+html[data-reading-theme] :is(.topbar .quiet-button:hover:not(:disabled), .topbar .reading-theme-trigger:hover) {
+  background: color-mix(in srgb, var(--read-glow) 48%, var(--read-cover));
+}
+html[data-reading-theme] :is(.shelf-intro, .settings-banner, .workshop-hero) {
+  background: radial-gradient(ellipse at 84% 19%, var(--read-glow), transparent 67%), var(--read-cover);
+  border-color: var(--read-cover-line); color: var(--read-cover-text);
+}
+html[data-reading-theme] :is(.shelf-copy h1, .workshop-hero h1) { color: var(--read-cover-text); }
+html[data-reading-theme] :is(.shelf-copy p, .shelf-intro .import-invite small, .workshop-byline, .settings-banner p,
+  .current-model span, .current-model small, .trace-head p, .monitor-workbench .monitor-section-heading p) { color: var(--read-cover-muted); }
+html[data-reading-theme] :is(.workshop-subject, .current-model strong) { color: var(--read-trim); }
+html[data-reading-theme] .current-model { border-color: var(--read-trim); }
+html[data-reading-theme] :is(.shelf-intro .import-invite, .workshop-hero .workshop-small-action) {
+  border-color: var(--read-cover-line); color: var(--read-cover-text); background: color-mix(in srgb, var(--read-cover) 87%, var(--read-glow));
+}
+html[data-reading-theme] :is(.shelf-intro .import-invite:is(:hover, .dragging), .workshop-hero .workshop-small-action:hover) { border-color: var(--read-trim); }
+html[data-reading-theme] :is(.shelf-toolbar, .upload-field input, .pdf-drop) { border-color: var(--read-binding); }
+html[data-reading-theme] :is(.shelf-search, .roundtable-filter input, .roundtable-form textarea, .model-form input:not([type="checkbox"]),
+  .model-form select, .model-test textarea, .pdf-drop, .guide-section, .reply-markdown pre) {
+  background: var(--read-field); color: var(--read-ink); border-color: var(--read-binding);
+}
+html[data-reading-theme] :is(.shelf-search input, .roundtable-form textarea, .model-test textarea)::placeholder { color: var(--read-muted); }
+html[data-reading-theme] :is(.shelf-page .roundtable-invite, .book-processing) {
+  background: var(--read-sheet); color: var(--read-ink); border-color: var(--read-line);
+}
+html[data-reading-theme] :is(.shelf-page .roundtable-invite:hover, .book-processing:is(:hover, :focus-visible)) {
+  background: var(--read-tint); border-color: var(--read-accent);
+}
+html[data-reading-theme] .book-processing-arrow { color: var(--read-accent); }
+html[data-reading-theme] .shelf-page .roundtable-mark { background: var(--read-tint); }
+html[data-reading-theme] .shelf-page .roundtable-mark i { background: var(--read-accent); }
+html[data-reading-theme] .shelf-page .roundtable-mark i:nth-child(2) { background: var(--read-secondary); }
+html[data-reading-theme] :is(.shelf-visual, .book-art) {
+  background: radial-gradient(ellipse at 50% 27%, var(--read-glow), var(--read-cover) 90%);
+  border-color: var(--read-cover-line); box-shadow: inset 0 -4px var(--read-cover-line);
+}
+html[data-reading-theme] .workspace { background: none; }
+html[data-reading-theme] :is(.reading-choice:first-child, .reading-choice:hover, .reading-modes button[aria-pressed="true"], #guided-mode,
+  .bubble.user, .model-test, .discussion-synthesis) { background: var(--read-tint); }
+html[data-reading-theme] :is(.reading-panel, .reading-modes button, .bubble.assistant, .composer, .idea, #guided-mode, .reading-choice) {
+  border-color: var(--read-binding);
+}
+html[data-reading-theme] .composer:focus-within { border-color: var(--read-accent); box-shadow: 0 0 0 2px var(--read-tint); }
+html[data-reading-theme] :is(.reading span, .progress-steps .step-done) { border-color: var(--read-accent); }
+html[data-reading-theme] .reading span { background: var(--read-accent); }
+html[data-reading-theme] :is(.model-tag, .discussion-examples button) {
+  background: var(--read-warm); color: var(--read-secondary); border-color: var(--read-binding);
+}
+html[data-reading-theme] .discussion-examples button:hover:not(:disabled) { border-color: var(--read-secondary); background: var(--read-tint); }
+html[data-reading-theme] .settings-error { color: var(--read-danger); background: var(--read-error); border-color: var(--read-danger); }
+
+/* The room stays illustrated while the rug, chairs and stationery follow the palette. */
+html[data-reading-theme] :is(.roundtable-room, .room-heading, .roundtable-pick, .roundtable-form, .discussion-synthesis) { border-color: var(--read-line); }
+html[data-reading-theme] :is(.roundtable-room, .room-heading, .room-seat-name) { background: var(--read-sheet); color: var(--read-ink); }
+html[data-reading-theme] .room-scene {
+  background: radial-gradient(circle at 1px 1px, var(--read-line) 1px, transparent 1.4px) 8px 8px / 19px 19px,
+    radial-gradient(ellipse at 48% 44%, var(--read-sheet), var(--read-paper) 68%, var(--read-tint));
+}
+html[data-reading-theme] .room-rug { border-color: var(--read-binding); background: var(--read-tint); box-shadow: 0 0 0 10px var(--read-field); }
+html[data-reading-theme] .room-table {
+  border-color: var(--read-wood-edge);
+  background: repeating-linear-gradient(171deg, #69412d24 0 1px, transparent 1px 20px),
+    radial-gradient(ellipse at 41% 26%, color-mix(in srgb, var(--read-wood) 75%, #fff7dd), var(--read-wood));
+  box-shadow: 0 9px var(--read-wood-edge), 0 13px color-mix(in srgb, var(--read-wood) 70%, var(--read-wood-edge)), 0 19px 25px #21192333;
+}
+html[data-reading-theme] .room-chair {
+  background: color-mix(in srgb, var(--book-tone) 25%, var(--read-sheet)); border-color: var(--book-tone);
+}
+html[data-reading-theme] :is(.room-seat-name, .agent-choice, .agent-selection, .room-seat-status) { border-color: var(--read-binding); }
+html[data-reading-theme] :is(.roundtable-pick-heading span, .room-seat-status, .agent-choice:has(input:checked)) {
+  background: var(--read-tint); color: var(--read-accent);
+}
+html[data-reading-theme] .agent-choice:not(:has(input:checked)) { background: var(--read-field); }
+html[data-reading-theme] .agent-selection { background: var(--read-sheet); color: var(--read-accent); }
+html[data-reading-theme] .agent-choice input:checked + .agent-selection { background: var(--read-accent); color: var(--read-action-ink); }
+html[data-reading-theme] :is(.room-host .room-seat-name, .discussion-references details) { background: var(--read-warm); color: var(--read-secondary); }
+html[data-reading-theme] .room-host-avatar { color: var(--read-ink); }
+html[data-reading-theme] .room-seat[data-activity="unavailable"] .room-seat-status { background: var(--read-error); color: var(--read-danger); }
+
+html[data-reading-theme] .workshop-page {
+  --workshop-ink: var(--read-ink); --workshop-muted: var(--read-muted); --workshop-line: var(--read-line);
+  --workshop-panel: var(--read-sheet); --workshop-gold: var(--read-accent);
+  color-scheme: inherit;
+}
+html[data-reading-theme] :is(.workshop-field select, .workshop-field input, .workshop-downloads a, .workshop-small-action, .workshop-step-tab) {
+  background: var(--read-field); color: var(--read-ink); border-color: var(--read-binding);
+}
+html[data-reading-theme] .workshop-hero .workshop-small-action span { color: var(--read-trim); }
+html[data-reading-theme] .workshop-page .workshop-start { color: var(--read-action-ink); background: var(--read-accent); }
+html[data-reading-theme] .workshop-page .workshop-start:hover:not(:disabled) { background: color-mix(in srgb, var(--read-accent) 89%, var(--read-ink)); }
+html[data-reading-theme] :is(.workshop-state, .workshop-steps [data-state="active"] .workshop-step-body, .workshop-downloads a:hover) {
+  background: var(--read-tint); color: var(--read-accent); border-color: var(--read-binding);
+}
+html[data-reading-theme] .workshop-steps [data-state="active"] .workshop-step-tab {
+  background: var(--read-accent); border-color: var(--read-accent); color: var(--read-action-ink);
+}
+html[data-reading-theme] :is(.workshop-state[data-state="done"], .workshop-steps [data-state="done"] .workshop-step-tab) {
+  background: var(--read-tint); border-color: var(--read-accent); color: var(--read-accent);
+}
+html[data-reading-theme] :is(.workshop-state[data-state="failed"], .workshop-steps [data-state="failed"] .workshop-step-tab, .workshop-alert) {
+  background: var(--read-error); border-color: var(--read-danger); color: var(--read-danger);
+}
+
+html[data-reading-theme] :is(.monitor-page, .trace-dialog) {
+  --obs-ink: var(--read-ink); --obs-muted: var(--read-muted); --obs-paper: var(--read-paper); --obs-sheet: var(--read-sheet);
+  --obs-rule: var(--read-line); --obs-sea: var(--read-accent); --obs-focus: var(--read-tint); --obs-amber: var(--read-danger);
+  --chart-text: var(--read-muted); --chart-grid: var(--read-line); --chart-focus: var(--read-tint);
+  --chart-primary: var(--read-accent); --chart-secondary: var(--read-secondary);
+}
+html[data-reading-theme] :is(.monitor-context, .monitor-history th, .trace-payload header) { background: var(--read-field); }
+html[data-reading-theme] :is(.monitor-metric[aria-pressed="true"], .trace-toolbar nav [aria-pressed="true"],
+  .trace-inspector nav [aria-pressed="true"], .trace-payload header [aria-pressed="true"],
+  .observation-card[aria-pressed="true"]) { background: var(--read-tint); }
+html[data-reading-theme] :is(.trace-dialog, .monitor-history td, .monitor-filters input, .monitor-filters select,
+  .trace-toolbar select, .monitor-pagination select) { border-color: var(--read-binding); }
+html[data-reading-theme] :is(.trace-map, .trace-lanes) { --trace-canvas: var(--read-field); }
+html[data-reading-theme] .trace-lanes { --lane-running: var(--read-secondary); }
+html[data-reading-theme] .trace-json-view { background: var(--read-code); border-color: var(--read-cover-line); }
+html[data-reading-theme] .trace-json-actions { background: var(--read-code-bar); border-color: var(--read-cover-line); }
+
+.topbar-brand-group { display: flex; flex: none; align-items: center; gap: clamp(8px, 1.5vw, 20px); }
+.reading-theme-trigger {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 3px 7px;
+  border: 1px solid #746b87; border-radius: 5px 5px 8px 8px; background: transparent;
+  color: inherit; font-size: 12px; font-weight: 650; white-space: nowrap;
+}
+.reading-theme-trigger:hover { background: #393656; }
+.roundtable-page .reading-theme-trigger { border-color: #a6c4b0; }
+.roundtable-page .reading-theme-trigger:hover { background: #e1f0e4; }
+.reading-theme-icon {
+  width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.reading-theme-dialog {
+  --picker-ink: var(--read-ink, #262843); --picker-line: var(--read-line, #d1d2e0);
+  --picker-muted: var(--read-muted, #575a73); --picker-accent: var(--read-accent, #4a4080);
+  --picker-tint: var(--read-tint, #eeebf5);
+  width: min(510px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: clamp(13px, 3.4vw, 22px);
+  background: var(--read-sheet, #fffdf6); color: var(--picker-ink); border: 1px solid var(--picker-line);
+  border-radius: 17px 17px 9px 9px; box-shadow: 0 20px 54px #17152957;
+}
+.reading-theme-dialog::backdrop { background: #15132980; }
+.reading-theme-dialog :focus-visible { outline-color: var(--picker-accent); outline-offset: 2px; }
+.reading-theme-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+.reading-theme-heading h2 { margin: 0; font: 700 24px/1.3 var(--serif); }
+.reading-theme-heading .quiet-button { border-color: var(--picker-line); }
+.reading-theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.reading-theme-option {
+  position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 8px;
+  min-height: 59px; padding: 7px 20px 7px 7px; border: 1px solid var(--picker-line); border-radius: 7px 7px 10px 10px;
+  background: transparent; color: var(--picker-ink); text-align: start;
+}
+.reading-theme-original { grid-column: 1 / -1; }
+.reading-theme-option:is(:hover, [aria-pressed="true"]) { background: var(--picker-tint); border-color: var(--picker-accent); }
+.reading-theme-option :is(strong, small) { display: block; overflow-wrap: anywhere; }
+.reading-theme-option strong { font-size: 14px; }
+.reading-theme-option small { color: var(--picker-muted); font-size: 11px; }
+.reading-theme-check { position: absolute; top: 7px; inset-inline-end: 6px; color: var(--picker-accent); font-size: 12px; font-weight: 700; }
+.reading-theme-preview {
+  display: flex; align-items: end; justify-content: center; gap: 3px; height: 35px; padding: 5px 5px 4px;
+  border-radius: 4px 4px 6px 6px; border: 1px solid var(--read-cover);
+  background: linear-gradient(var(--read-cover) 0 26%, var(--read-paper) 26%);
+}
+.reading-theme-preview i { width: 7px; height: 18px; background: var(--read-trim); border-radius: 1px 2px 2px 1px; }
+.reading-theme-preview i:first-child { height: 15px; background: var(--read-accent); }
+.reading-theme-preview i:last-child { height: 13px; background: var(--read-ink); transform: rotate(-12deg); }
+@media (max-width: 680px) {
+  .topbar-inner { flex-wrap: wrap; gap: 6px 10px; height: auto; min-height: 61px; padding-block: 7px; }
+}
+@media (max-width: 440px) {
+  .reading-theme-options { grid-template-columns: minmax(0, 1fr); }
+  .reading-theme-option { min-height: 50px; }
+}

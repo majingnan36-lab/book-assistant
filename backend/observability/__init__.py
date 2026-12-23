@@ -1,0 +1,1 @@
+"""Book assistant application package."""
