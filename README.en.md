@@ -6,6 +6,23 @@ Book Assistant is a locally hosted reading app built with FastAPI and Vue. Uploa
 
 [Quick start](#quick-start-on-windows) · [Project timeline](#project-timeline)
 
+## Video walkthrough
+
+How does *Rich Dad Poor Dad* distinguish assets from liabilities? Follow a PDF from upload to a cited answer, check the original page, then bring *How to Win Friends and Influence People* into a discussion about reviewing household spending together.
+
+[![Watch the Book Assistant walkthrough](docs/media/walkthrough.jpg)](docs/media/book-walkthrough.mp4)
+
+**[▶ Watch the full walkthrough](docs/media/book-walkthrough.mp4)** · 06:14 · Mandarin narration and Chinese captions
+
+| Time | What you’ll see |
+| --- | --- |
+| 00:27 | Upload a PDF, adjust chunking, review the results and publish to the shelf |
+| 02:07 | Explore the reading guide, ask a question and check the cited page |
+| 02:56 | Inspect retrieved passages and see how quotes are verified |
+| 03:34 | Compare two books’ responses and review the moderator’s summary |
+| 04:16 | Review sessions, model requests, token usage and latency |
+| 05:32 | Configure models and OCR, then test the connections |
+
 ## What you can do
 
 | Task | How it works |
